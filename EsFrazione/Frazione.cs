@@ -72,10 +72,20 @@ namespace EsFrazione
         {
             this.Semplifica();
             f.Semplifica();
-            if(this.Numeratore == f.Numeratore && this.Denominatore == f.Denominatore) return true;
+            if (this.Numeratore == f.Numeratore && this.Denominatore == f.Denominatore) return true;
             return false;
 
         }
+        public static Frazione Parse(string s)
+        {
+            string[] parti = s.Split('/');
+            string num = parti[0];
+            string den = parti[1];
+            int numeratore = int.Parse(num);
+            int denominatore = int.Parse(den);
+            return new Frazione(numeratore, denominatore);
+        }
+
 
         public override string ToString()
         {
